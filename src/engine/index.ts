@@ -161,6 +161,22 @@ export class XiangQiEngine {
       .map((m) => unsafeMove(m));
   }
 
+  getAllLegalMoves(): string[] {
+    const moves = this._position.generateMoves(null);
+    const legalMoves: string[] = [];
+
+    for (const mv of moves) {
+      if (this._position.legalMove(mv)) {
+        const sqSrc = unsafeSquare(SRC(mv));
+        const sqDst = unsafeSquare(DST(mv));
+        const ucciMove = `${this.squareToUcci(sqSrc)}${this.squareToUcci(sqDst)}`;
+        legalMoves.push(ucciMove);
+      }
+    }
+
+    return legalMoves;
+  }
+
   getFen(): string {
     return this._position.toFen();
   }

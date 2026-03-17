@@ -75,6 +75,30 @@ export class RoomManager {
     return room;
   }
 
+  getActiveRooms(): Array<{
+    roomId: string;
+    redPlayer: string | null;
+    blackPlayer: string | null;
+    status: "waiting" | "active" | "finished";
+    currentTurn: Side | null;
+    playerCount: number;
+    createdAt: number;
+  }> {
+    this.cleanupExpired();
+    return Array.from(this.rooms.values()).map((room) => {
+      const info = room.getRoomInfo();
+      return {
+        roomId: room.roomId,
+        redPlayer: info.redPlayer,
+        blackPlayer: info.blackPlayer,
+        status: info.status as "waiting" | "active" | "finished",
+        currentTurn: info.currentTurn !== undefined ? info.currentTurn : null,
+        playerCount: room.playerCount,
+        createdAt: room.createdAt,
+      };
+    });
+  }
+
   private cleanupExpired(): void {
     const now = Date.now();
     for (const [id, room] of this.rooms) {

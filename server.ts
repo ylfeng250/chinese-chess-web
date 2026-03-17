@@ -15,7 +15,17 @@ const app = next({ dev, hostname, port });
 const handle = app.getRequestHandler();
 
 app.prepare().then(() => {
+  const roomManager = new RoomManager();
+
   const httpServer = createServer((req, res) => {
+    // Handle /api/rooms before Next.js
+    if (req.url === "/api/rooms" && req.method === "GET") {
+      res.setHeader("Content-Type", "application/json");
+      res.setHeader("Access-Control-Allow-Origin", "*");
+      const rooms = roomManager.getActiveRooms();
+      res.end(JSON.stringify(rooms));
+      return;
+    }
     handle(req, res);
   });
 
@@ -26,8 +36,6 @@ app.prepare().then(() => {
       addTrailingSlash: false,
     }
   );
-
-  const roomManager = new RoomManager();
 
   io.on("connection", (socket) => {
     console.log(`[Socket] 连接: ${socket.id}`);
@@ -131,6 +139,63 @@ app.prepare().then(() => {
       if (opponent) {
         io.to(opponent.socketId).emit("draw-rejected");
       }
+    });
+
+    // Agent-specific events
+    socket.on("get-game-state", ({ roomId }) => {
+      const room = roomManager.getRoom(roomId);
+      if (!room) {
+        socket.emit("error", { message: "房间不存在" });
+        return;
+      }
+
+      const player = room.getPlayer(socket.id);
+      if (!player) {
+        socket.emit("error", { message: "你不是该房间的玩家" });
+        return;
+      }
+
+      socket.emit("game-state", room.getRoomInfo());
+    });
+
+    socket.on("get-legal-moves", ({ roomId }) => {
+      const room = roomManager.getRoom(roomId);
+      if (!room) {
+        socket.emit("error", { message: "房间不存在" });
+        return;
+      }
+
+      const player = room.getPlayer(socket.id);
+      if (!player) {
+        socket.emit("error", { message: "你不是该房间的玩家" });
+        return;
+      }
+
+      // Get legal moves from the engine via room
+      const legalMoves = room.getLegalMovesForPlayer(socket.id);
+      socket.emit("legal-moves", { roomId, moves: legalMoves || [] });
+    });
+
+    // List active rooms (for spectator feature)
+    socket.on("list-rooms", () => {
+      const rooms = roomManager.getActiveRooms();
+      socket.emit("room-list", rooms);
+    });
+
+    // Spectator join (read-only)
+    socket.on("spectate-room", ({ roomId }) => {
+      const room = roomManager.getRoom(roomId);
+      if (!room) {
+        socket.emit("error", { message: "房间不存在" });
+        return;
+      }
+
+      socket.join(roomId);
+      socket.emit("spectate-joined", {
+        roomId,
+        roomInfo: room.getRoomInfo(),
+      });
+      console.log(`[Spectator] 用户 ${socket.id} 开始观战房间 ${roomId}`);
     });
 
     socket.on("disconnect", () => {

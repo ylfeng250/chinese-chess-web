@@ -85,11 +85,12 @@ export default function GameClient({
         />
         <GameInfo
           roomId={actualRoomId}
-          roomInfo={roomInfo}
-          mySide={mySide}
+          redPlayer={roomInfo?.redPlayer || "等待中..."}
+          blackPlayer={roomInfo?.blackPlayer || "等待中..."}
+          currentTurn={roomInfo?.currentTurn ?? null}
+          isMyTurn={roomInfo?.currentTurn === mySide}
           gameOver={gameOver}
-          opponentDisconnected={opponentDisconnected}
-          drawOffered={drawOffered}
+          isSpectator={false}
           onResign={resign}
           onOfferDraw={offerDraw}
           onAcceptDraw={acceptDraw}

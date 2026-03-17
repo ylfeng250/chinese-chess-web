@@ -4,7 +4,7 @@ export interface RoomInfo {
   roomId: string;
   redPlayer: string | null;
   blackPlayer: string | null;
-  status: "waiting" | "playing" | "finished";
+  status: "waiting" | "active" | "finished";
   currentTurn: Side;
   fen: string;
 }
@@ -29,6 +29,28 @@ export interface GameOverData {
   reason: string;
 }
 
+export interface GameStateData extends RoomInfo {}
+
+export interface LegalMovesData {
+  roomId: string;
+  moves: string[];
+}
+
+export interface RoomListEntry {
+  roomId: string;
+  redPlayer: string | null;
+  blackPlayer: string | null;
+  status: "waiting" | "active" | "finished";
+  currentTurn: Side | null;
+  playerCount: number;
+  createdAt: number;
+}
+
+export interface SpectateJoinedData {
+  roomId: string;
+  roomInfo: RoomInfo;
+}
+
 export interface ServerToClientEvents {
   "room-created": (data: { roomId: string; side: Side }) => void;
   "room-joined": (data: { roomId: string; side: Side; roomInfo: RoomInfo }) => void;
@@ -42,6 +64,12 @@ export interface ServerToClientEvents {
   "draw-offer": () => void;
   "draw-accepted": (data: GameOverData) => void;
   "draw-rejected": () => void;
+  // Agent-specific events
+  "game-state": (data: GameStateData) => void;
+  "legal-moves": (data: LegalMovesData) => void;
+  // Room list and spectator
+  "room-list": (rooms: RoomListEntry[]) => void;
+  "spectate-joined": (data: SpectateJoinedData) => void;
 }
 
 export interface ClientToServerEvents {
@@ -52,4 +80,10 @@ export interface ClientToServerEvents {
   "offer-draw": (data: { roomId: string }) => void;
   "accept-draw": (data: { roomId: string }) => void;
   "reject-draw": (data: { roomId: string }) => void;
+  // Agent-specific events
+  "get-game-state": (data: { roomId: string }) => void;
+  "get-legal-moves": (data: { roomId: string }) => void;
+  // Room list and spectator
+  "list-rooms": () => void;
+  "spectate-room": (data: { roomId: string }) => void;
 }

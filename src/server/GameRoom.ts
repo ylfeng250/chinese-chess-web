@@ -14,7 +14,7 @@ export class GameRoom {
   readonly roomId: string;
   private engine: XiangQiEngine;
   private players: Map<string, PlayerInfo> = new Map();
-  private status: "waiting" | "playing" | "finished" = "waiting";
+  private status: "waiting" | "active" | "finished" = "waiting";
   private creatorSide: Side;
   createdAt: number;
 
@@ -39,7 +39,7 @@ export class GameRoom {
     this.players.set(socketId, player);
 
     if (this.players.size === 2) {
-      this.status = "playing";
+      this.status = "active";
     }
     return player;
   }
@@ -64,7 +64,7 @@ export class GameRoom {
   }
 
   get isPlaying(): boolean {
-    return this.status === "playing";
+    return this.status === "active";
   }
 
   get isFinished(): boolean {
@@ -72,7 +72,7 @@ export class GameRoom {
   }
 
   tryMove(socketId: string, ucciMove: string): MoveResult | null {
-    if (this.status !== "playing") return null;
+    if (this.status !== "active") return null;
 
     const player = this.players.get(socketId);
     if (!player) return null;
@@ -102,7 +102,7 @@ export class GameRoom {
   }
 
   resign(socketId: string): GameOverData | null {
-    if (this.status !== "playing") return null;
+    if (this.status !== "active") return null;
     const player = this.players.get(socketId);
     if (!player) return null;
 
@@ -131,5 +131,17 @@ export class GameRoom {
       currentTurn: this.engine.sdPlayer,
       fen: this.engine.getFen(),
     };
+  }
+
+  getLegalMovesForPlayer(socketId: string): string[] | null {
+    const player = this.players.get(socketId);
+    if (!player) return null;
+
+    // Only return moves if it's this player's turn
+    if (this.engine.sdPlayer !== player.side) {
+      return [];
+    }
+
+    return this.engine.getAllLegalMoves();
   }
 }

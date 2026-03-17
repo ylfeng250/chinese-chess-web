@@ -1,29 +1,31 @@
 "use client";
 
-import type { RoomInfo, GameOverData, Side } from "@/types";
+import type { GameOverData, Side } from "@/types";
 import { useRouter } from "next/navigation";
 
 interface GameInfoProps {
   roomId: string;
-  roomInfo: RoomInfo | null;
-  mySide: Side;
+  redPlayer: string;
+  blackPlayer: string;
+  currentTurn: Side | null;
+  isMyTurn: boolean;
   gameOver: GameOverData | null;
-  opponentDisconnected: boolean;
-  drawOffered: boolean;
-  onResign: () => void;
-  onOfferDraw: () => void;
-  onAcceptDraw: () => void;
-  onRejectDraw: () => void;
-  error: string;
+  isSpectator?: boolean;
+  onResign?: () => void;
+  onOfferDraw?: () => void;
+  onAcceptDraw?: () => void;
+  onRejectDraw?: () => void;
+  error?: string;
 }
 
 export function GameInfo({
   roomId,
-  roomInfo,
-  mySide,
+  redPlayer,
+  blackPlayer,
+  currentTurn,
+  isMyTurn,
   gameOver,
-  opponentDisconnected,
-  drawOffered,
+  isSpectator = false,
   onResign,
   onOfferDraw,
   onAcceptDraw,
@@ -31,7 +33,6 @@ export function GameInfo({
   error,
 }: GameInfoProps) {
   const router = useRouter();
-  const isMyTurn = roomInfo?.currentTurn === mySide;
 
   return (
     <div className="w-64 bg-gray-800/80 rounded-2xl p-6 shadow-xl backdrop-blur space-y-5">
@@ -45,7 +46,7 @@ export function GameInfo({
       <div className="space-y-3">
         <div
           className={`flex items-center gap-3 p-3 rounded-lg ${
-            roomInfo?.currentTurn === 0
+            currentTurn === 0
               ? "bg-red-500/10 border border-red-500/30"
               : "bg-gray-700/30"
           }`}
@@ -54,19 +55,16 @@ export function GameInfo({
             红
           </div>
           <div className="flex-1">
-            <p className="text-sm text-gray-300">
-              {roomInfo?.redPlayer || "等待中..."}
-              {mySide === 0 && <span className="text-amber-400 ml-1">(我)</span>}
-            </p>
+            <p className="text-sm text-gray-300">{redPlayer}</p>
           </div>
-          {roomInfo?.currentTurn === 0 && !gameOver && (
+          {currentTurn === 0 && !gameOver && (
             <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
           )}
         </div>
 
         <div
           className={`flex items-center gap-3 p-3 rounded-lg ${
-            roomInfo?.currentTurn === 1
+            currentTurn === 1
               ? "bg-gray-400/10 border border-gray-400/30"
               : "bg-gray-700/30"
           }`}
@@ -75,19 +73,16 @@ export function GameInfo({
             黑
           </div>
           <div className="flex-1">
-            <p className="text-sm text-gray-300">
-              {roomInfo?.blackPlayer || "等待中..."}
-              {mySide === 1 && <span className="text-amber-400 ml-1">(我)</span>}
-            </p>
+            <p className="text-sm text-gray-300">{blackPlayer}</p>
           </div>
-          {roomInfo?.currentTurn === 1 && !gameOver && (
+          {currentTurn === 1 && !gameOver && (
             <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
           )}
         </div>
       </div>
 
       {/* 当前状态 */}
-      {!gameOver && (
+      {!gameOver && !isSpectator && (
         <div className="text-center">
           <p className={`text-sm font-medium ${isMyTurn ? "text-green-400" : "text-gray-500"}`}>
             {isMyTurn ? "轮到你走棋" : "等待对手走棋..."}
@@ -95,37 +90,15 @@ export function GameInfo({
         </div>
       )}
 
-      {/* 求和对话框 */}
-      {drawOffered && !gameOver && (
-        <div className="bg-amber-500/10 border border-amber-500/30 rounded-lg p-3">
-          <p className="text-sm text-amber-300 mb-2 text-center">对手请求和棋</p>
-          <div className="flex gap-2">
-            <button
-              onClick={onAcceptDraw}
-              className="flex-1 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm rounded-lg transition-colors"
-            >
-              同意
-            </button>
-            <button
-              onClick={onRejectDraw}
-              className="flex-1 py-1.5 bg-gray-600 hover:bg-gray-700 text-white text-sm rounded-lg transition-colors"
-            >
-              拒绝
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* 对手断线 */}
-      {opponentDisconnected && !gameOver && (
-        <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-3 text-center">
-          <p className="text-sm text-yellow-300">对手已断开连接</p>
-          <p className="text-xs text-gray-500">等待对手重连...</p>
+      {/*  spectator mode */}
+      {isSpectator && (
+        <div className="text-center">
+          <p className="text-sm text-blue-400 font-medium">👁️ 观战模式</p>
         </div>
       )}
 
       {/* 操作按钮 */}
-      {!gameOver && (
+      {!gameOver && !isSpectator && onResign && onOfferDraw && (
         <div className="space-y-2">
           <button
             onClick={onOfferDraw}
@@ -149,9 +122,9 @@ export function GameInfo({
             <p className="text-lg font-bold text-amber-400">
               {gameOver.winner === "draw"
                 ? "和棋"
-                : gameOver.winner === (mySide === 0 ? "red" : "black")
-                  ? "你赢了！"
-                  : "你输了"}
+                : gameOver.winner === "red"
+                  ? "红方获胜"
+                  : "黑方获胜"}
             </p>
             <p className="text-xs text-gray-500 mt-1">{gameOver.reason}</p>
           </div>
