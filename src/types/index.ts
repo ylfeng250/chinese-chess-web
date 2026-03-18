@@ -70,6 +70,10 @@ export interface ServerToClientEvents {
   // Room list and spectator
   "room-list": (rooms: RoomListEntry[]) => void;
   "spectate-joined": (data: SpectateJoinedData) => void;
+  // Server Bot events
+  "challenge-accepted": (data: { roomId: string; message: string }) => void;
+  // AI 思考过程事件
+  "opponent-thinking": (data: { thinking: string; isComplete: boolean }) => void;
 }
 
 export interface ClientToServerEvents {
@@ -86,4 +90,6 @@ export interface ClientToServerEvents {
   // Room list and spectator
   "list-rooms": () => void;
   "spectate-room": (data: { roomId: string }) => void;
+  // Server Bot events
+  "challenge-server-bot": (data: { playerName: string; side: Side }) => void;
 }

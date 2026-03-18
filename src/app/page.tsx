@@ -12,6 +12,12 @@ interface RoomInfo {
   playerCount: number;
 }
 
+interface ServerBotStatus {
+  enabled: boolean;
+  name: string;
+  roomId: string | null;
+}
+
 export default function HomePage() {
   const router = useRouter();
   const [playerName, setPlayerName] = useState("");
@@ -20,6 +26,7 @@ export default function HomePage() {
   const [error, setError] = useState("");
   const [rooms, setRooms] = useState<RoomInfo[]>([]);
   const [loading, setLoading] = useState(false);
+  const [serverBot, setServerBot] = useState<ServerBotStatus | null>(null);
 
   const fetchRooms = useCallback(async () => {
     try {
@@ -36,11 +43,24 @@ export default function HomePage() {
     }
   }, []);
 
+  const fetchServerBotStatus = useCallback(async () => {
+    try {
+      const res = await fetch("/api/server-bot");
+      if (res.ok) {
+        const data = await res.json();
+        setServerBot(data);
+      }
+    } catch (err) {
+      console.error('[HomePage] Failed to fetch server bot status:', err);
+    }
+  }, []);
+
   useEffect(() => {
     fetchRooms();
+    fetchServerBotStatus();
     const interval = setInterval(fetchRooms, 3000);
     return () => clearInterval(interval);
-  }, [fetchRooms]);
+  }, [fetchRooms, fetchServerBotStatus]);
 
   function handleCreate() {
     if (!playerName.trim()) {
@@ -70,6 +90,26 @@ export default function HomePage() {
     router.push(`/spectate/${roomId}`);
   }
 
+  function handleChallengeServerBot() {
+    if (!playerName.trim()) {
+      setError("请输入你的昵称");
+      return;
+    }
+    if (!serverBot?.enabled) {
+      setError("Server Bot 当前不可用");
+      return;
+    }
+    // 挑战 Server Bot：用户执红方先手
+    if (serverBot.roomId) {
+      // Server Bot 已有房间，直接跳转加入
+      router.push(
+        `/game/${serverBot.roomId}?name=${encodeURIComponent(playerName.trim())}`
+      );
+    } else {
+      setError("Server Bot 正在准备中，请稍后重试");
+    }
+  }
+
   const statusText = {
     waiting: "等待中",
     active: "进行中",
@@ -82,6 +122,16 @@ export default function HomePage() {
         <div className="text-center mb-10">
           <h1 className="text-4xl font-bold mb-2 text-amber-400">中国象棋</h1>
           <p className="text-gray-400">在线两人对战 / AI 对弈 / 观战</p>
+        </div>
+
+        {/* History Button */}
+        <div className="mb-6">
+          <button
+            onClick={() => router.push("/history")}
+            className="w-full py-3 bg-gray-700 hover:bg-gray-600 text-white font-semibold rounded-lg transition-colors flex items-center justify-center gap-2"
+          >
+            <span>📚 历史对局</span>
+          </button>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -104,6 +154,29 @@ export default function HomePage() {
                 className="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-amber-400 transition-colors"
               />
             </div>
+
+            {/* Server Bot 对战 */}
+            {serverBot?.enabled && (
+              <div className="border-t border-gray-700 pt-6">
+                <h2 className="text-lg font-semibold mb-4 text-gray-200">
+                  🤖 与 AI 对战
+                </h2>
+                <button
+                  onClick={handleChallengeServerBot}
+                  className="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg transition-colors flex items-center justify-center gap-2"
+                >
+                  <span>挑战 {serverBot.name}</span>
+                  {serverBot.roomId && (
+                    <span className="text-xs bg-purple-800/50 px-2 py-1 rounded">
+                      等待中
+                    </span>
+                  )}
+                </button>
+                <p className="text-xs text-gray-500 mt-2 text-center">
+                  你将执红方先手
+                </p>
+              </div>
+            )}
 
             <div className="border-t border-gray-700 pt-6">
               <h2 className="text-lg font-semibold mb-4 text-gray-200">创建房间</h2>

@@ -5,3 +5,4 @@ out/
 dist/
 .idea/
 .env*.local
+config.yaml

@@ -28,6 +28,8 @@ export default function GameClient({
     opponentDisconnected,
     drawOffered,
     mySide,
+    opponentThinking,
+    opponentThinkingComplete,
     sendMove,
     resign,
     offerDraw,
@@ -96,6 +98,8 @@ export default function GameClient({
           onAcceptDraw={acceptDraw}
           onRejectDraw={rejectDraw}
           error={error}
+          opponentThinking={opponentThinking}
+          opponentThinkingComplete={opponentThinkingComplete}
         />
       </div>
     </div>

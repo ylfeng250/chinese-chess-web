@@ -30,6 +30,8 @@ interface UseSocketReturn {
   opponentDisconnected: boolean;
   drawOffered: boolean;
   mySide: Side;
+  opponentThinking: string[];
+  opponentThinkingComplete: boolean;
   sendMove: (ucciMove: string) => void;
   resign: () => void;
   offerDraw: () => void;
@@ -56,6 +58,8 @@ export function useSocket({
   const [drawOffered, setDrawOffered] = useState(false);
   const [mySide, setMySide] = useState<Side>(createSide);
   const [error, setError] = useState("");
+  const [opponentThinking, setOpponentThinking] = useState<string[]>([]);
+  const [opponentThinkingComplete, setOpponentThinkingComplete] = useState(false);
 
   useEffect(() => {
     const socket: AppSocket = io({
@@ -88,11 +92,15 @@ export function useSocket({
     socket.on("game-start", (info) => {
       setRoomInfo(info);
       setGameStarted(true);
+      setOpponentThinking([]);
+      setOpponentThinkingComplete(false);
     });
 
     socket.on("move-made", (result) => {
       setLastMove(result);
       setError("");
+      setOpponentThinking([]);
+      setOpponentThinkingComplete(false);
       setRoomInfo((prev) =>
         prev
           ? { ...prev, fen: result.fen, currentTurn: result.currentTurn }
@@ -127,6 +135,14 @@ export function useSocket({
 
     socket.on("draw-rejected", () => {
       setDrawOffered(false);
+    });
+
+    socket.on("opponent-thinking", ({ thinking, isComplete }) => {
+      if (isComplete) {
+        setOpponentThinkingComplete(true);
+      } else {
+        setOpponentThinking((prev) => [...prev, thinking]);
+      }
     });
 
     socket.on("error", ({ message }) => {
@@ -188,6 +204,8 @@ export function useSocket({
     opponentDisconnected,
     drawOffered,
     mySide,
+    opponentThinking,
+    opponentThinkingComplete,
     sendMove,
     resign,
     offerDraw,

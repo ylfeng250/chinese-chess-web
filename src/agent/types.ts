@@ -20,6 +20,8 @@ export interface LLMAgentConfig extends AgentConfig {
   baseURL?: string;
   model?: string;
   temperature?: number;
+  enableThinking?: boolean;
+  streamOutput?: boolean;
 }
 
 export interface AgentState {

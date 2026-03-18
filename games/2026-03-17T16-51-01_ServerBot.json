@@ -1,0 +1,358 @@
+{
+  "gameId": "game_mmuumuzv_buik",
+  "roomId": "N745XG",
+  "startTime": "2026-03-17T16:51:01.867Z",
+  "initialFen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w",
+  "redPlayer": "1111",
+  "blackPlayer": "Server-Bot",
+  "moves": [
+    {
+      "ucciMove": "b2e2",
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/4C2C1/9/RNBAKABNR b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 1,
+      "timestamp": "2026-03-17T16:51:06.160Z"
+    },
+    {
+      "ucciMove": "b7f7",
+      "fen": "rnbakabnr/9/5c1c1/p1p1p1p1p/9/9/P1P1P1P1P/4C2C1/9/RNBAKABNR w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 2,
+      "timestamp": "2026-03-17T16:51:06.194Z"
+    },
+    {
+      "ucciMove": "h2h9",
+      "fen": "rnbakabCr/9/5c1c1/p1p1p1p1p/9/9/P1P1P1P1P/4C4/9/RNBAKABNR b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 3,
+      "timestamp": "2026-03-17T16:51:39.218Z"
+    },
+    {
+      "ucciMove": "a6a5",
+      "fen": "rnbakabCr/9/5c1c1/2p1p1p1p/p8/9/P1P1P1P1P/4C4/9/RNBAKABNR w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 4,
+      "timestamp": "2026-03-17T16:51:39.247Z"
+    },
+    {
+      "ucciMove": "e2e6",
+      "fen": "rnbakabCr/9/5c1c1/2p1C1p1p/p8/9/P1P1P1P1P/9/9/RNBAKABNR b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 5,
+      "timestamp": "2026-03-17T16:51:46.346Z"
+    },
+    {
+      "ucciMove": "i9i7",
+      "fen": "rnbakabC1/9/5c1cr/2p1C1p1p/p8/9/P1P1P1P1P/9/9/RNBAKABNR w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 6,
+      "timestamp": "2026-03-17T16:51:46.359Z"
+    },
+    {
+      "ucciMove": "h9f9",
+      "fen": "rnbakCb2/9/5c1cr/2p1C1p1p/p8/9/P1P1P1P1P/9/9/RNBAKABNR b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 7,
+      "timestamp": "2026-03-17T16:51:56.547Z"
+    },
+    {
+      "ucciMove": "f7f5",
+      "fen": "rnbakCb2/9/7cr/2p1C1p1p/p4c3/9/P1P1P1P1P/9/9/RNBAKABNR w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 8,
+      "timestamp": "2026-03-17T16:51:56.561Z"
+    },
+    {
+      "ucciMove": "f9d9",
+      "fen": "rnbCk1b2/9/7cr/2p1C1p1p/p4c3/9/P1P1P1P1P/9/9/RNBAKABNR b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 9,
+      "timestamp": "2026-03-17T16:51:59.842Z"
+    },
+    {
+      "ucciMove": "f5f3",
+      "fen": "rnbCk1b2/9/7cr/2p1C1p1p/p8/9/P1P1PcP1P/9/9/RNBAKABNR w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 10,
+      "timestamp": "2026-03-17T16:51:59.856Z"
+    },
+    {
+      "ucciMove": "d9b9",
+      "fen": "rCb1k1b2/9/7cr/2p1C1p1p/p8/9/P1P1PcP1P/9/9/RNBAKABNR b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 11,
+      "timestamp": "2026-03-17T16:52:01.239Z"
+    },
+    {
+      "ucciMove": "e9e8",
+      "fen": "rCb3b2/4k4/7cr/2p1C1p1p/p8/9/P1P1PcP1P/9/9/RNBAKABNR w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 12,
+      "timestamp": "2026-03-17T16:52:14.022Z"
+    },
+    {
+      "ucciMove": "b9g9",
+      "fen": "r1b3C2/4k4/7cr/2p1C1p1p/p8/9/P1P1PcP1P/9/9/RNBAKABNR b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 13,
+      "timestamp": "2026-03-17T16:52:34.767Z"
+    },
+    {
+      "ucciMove": "f3f2",
+      "fen": "r1b3C2/4k4/7cr/2p1C1p1p/p8/9/P1P1P1P1P/5c3/9/RNBAKABNR w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 14,
+      "timestamp": "2026-03-17T16:52:34.777Z"
+    },
+    {
+      "ucciMove": "g9a9",
+      "fen": "C1b6/4k4/7cr/2p1C1p1p/p8/9/P1P1P1P1P/5c3/9/RNBAKABNR b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 15,
+      "timestamp": "2026-03-17T16:52:36.785Z"
+    },
+    {
+      "ucciMove": "h7a7",
+      "fen": "C1b6/4k4/c7r/2p1C1p1p/p8/9/P1P1P1P1P/5c3/9/RNBAKABNR w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 16,
+      "timestamp": "2026-03-17T16:52:36.792Z"
+    },
+    {
+      "ucciMove": "a9a5",
+      "fen": "2b6/4k4/c7r/2p1C1p1p/C8/9/P1P1P1P1P/5c3/9/RNBAKABNR b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 17,
+      "timestamp": "2026-03-17T16:52:40.188Z"
+    },
+    {
+      "ucciMove": "f2f4",
+      "fen": "2b6/4k4/c7r/2p1C1p1p/C8/5c3/P1P1P1P1P/9/9/RNBAKABNR w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 18,
+      "timestamp": "2026-03-17T16:52:40.196Z"
+    },
+    {
+      "ucciMove": "a5e5",
+      "fen": "2b6/4k4/c7r/2p1C1p1p/4C4/5c3/P1P1P1P1P/9/9/RNBAKABNR b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 19,
+      "timestamp": "2026-03-17T16:52:41.856Z"
+    },
+    {
+      "ucciMove": "e8f8",
+      "fen": "2b6/5k3/c7r/2p1C1p1p/4C4/5c3/P1P1P1P1P/9/9/RNBAKABNR w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 20,
+      "timestamp": "2026-03-17T16:52:52.096Z"
+    },
+    {
+      "ucciMove": "e5i5",
+      "fen": "2b6/5k3/c7r/2p1C1p1p/8C/5c3/P1P1P1P1P/9/9/RNBAKABNR b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 21,
+      "timestamp": "2026-03-17T16:53:12.391Z"
+    },
+    {
+      "ucciMove": "i7g7",
+      "fen": "2b6/5k3/c5r2/2p1C1p1p/8C/5c3/P1P1P1P1P/9/9/RNBAKABNR w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 22,
+      "timestamp": "2026-03-17T16:53:12.402Z"
+    },
+    {
+      "ucciMove": "i5g5",
+      "fen": "2b6/5k3/c5r2/2p1C1p1p/6C2/5c3/P1P1P1P1P/9/9/RNBAKABNR b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 23,
+      "timestamp": "2026-03-17T16:53:14.182Z"
+    },
+    {
+      "ucciMove": "g7d7",
+      "fen": "2b6/5k3/c2r5/2p1C1p1p/6C2/5c3/P1P1P1P1P/9/9/RNBAKABNR w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 24,
+      "timestamp": "2026-03-17T16:53:14.191Z"
+    },
+    {
+      "ucciMove": "i0i2",
+      "fen": "2b6/5k3/c2r5/2p1C1p1p/6C2/5c3/P1P1P1P1P/8R/9/RNBAKABN1 b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 25,
+      "timestamp": "2026-03-17T16:53:18.298Z"
+    },
+    {
+      "ucciMove": "f4c4",
+      "fen": "2b6/5k3/c2r5/2p1C1p1p/6C2/2c6/P1P1P1P1P/8R/9/RNBAKABN1 w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 26,
+      "timestamp": "2026-03-17T16:53:18.306Z"
+    },
+    {
+      "ucciMove": "i2f2",
+      "fen": "2b6/5k3/c2r5/2p1C1p1p/6C2/2c6/P1P1P1P1P/5R3/9/RNBAKABN1 b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 27,
+      "timestamp": "2026-03-17T16:53:19.925Z"
+    },
+    {
+      "ucciMove": "f8e8",
+      "fen": "2b6/4k4/c2r5/2p1C1p1p/6C2/2c6/P1P1P1P1P/5R3/9/RNBAKABN1 w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 28,
+      "timestamp": "2026-03-17T16:53:25.550Z"
+    },
+    {
+      "ucciMove": "g5e5",
+      "fen": "2b6/4k4/c2r5/2p1C1p1p/4C4/2c6/P1P1P1P1P/5R3/9/RNBAKABN1 b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 29,
+      "timestamp": "2026-03-17T16:53:27.347Z"
+    },
+    {
+      "ucciMove": "e8d8",
+      "fen": "2b6/3k5/c2r5/2p1C1p1p/4C4/2c6/P1P1P1P1P/5R3/9/RNBAKABN1 w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 30,
+      "timestamp": "2026-03-17T16:53:39.641Z"
+    },
+    {
+      "ucciMove": "f2f8",
+      "fen": "2b6/3k1R3/c2r5/2p1C1p1p/4C4/2c6/P1P1P1P1P/9/9/RNBAKABN1 b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 31,
+      "timestamp": "2026-03-17T16:54:01.523Z"
+    },
+    {
+      "ucciMove": "d8d9",
+      "fen": "2bk5/5R3/c2r5/2p1C1p1p/4C4/2c6/P1P1P1P1P/9/9/RNBAKABN1 w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 32,
+      "timestamp": "2026-03-17T16:54:14.787Z"
+    },
+    {
+      "ucciMove": "a0a1",
+      "fen": "2bk5/5R3/c2r5/2p1C1p1p/4C4/2c6/P1P1P1P1P/9/R8/1NBAKABN1 b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 33,
+      "timestamp": "2026-03-17T16:54:17.662Z"
+    },
+    {
+      "ucciMove": "c9e7",
+      "fen": "3k5/5R3/c2rb4/2p1C1p1p/4C4/2c6/P1P1P1P1P/9/R8/1NBAKABN1 w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 34,
+      "timestamp": "2026-03-17T16:54:17.669Z"
+    },
+    {
+      "ucciMove": "a1b1",
+      "fen": "3k5/5R3/c2rb4/2p1C1p1p/4C4/2c6/P1P1P1P1P/9/1R7/1NBAKABN1 b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 35,
+      "timestamp": "2026-03-17T16:54:19.713Z"
+    },
+    {
+      "ucciMove": "d7d0",
+      "fen": "3k5/5R3/c3b4/2p1C1p1p/4C4/2c6/P1P1P1P1P/9/1R7/1NBrKABN1 w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 36,
+      "timestamp": "2026-03-17T16:54:19.722Z"
+    },
+    {
+      "ucciMove": "e0e1",
+      "fen": "3k5/5R3/c3b4/2p1C1p1p/4C4/2c6/P1P1P1P1P/9/1R2K4/1NBr1ABN1 b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 37,
+      "timestamp": "2026-03-17T16:54:23.157Z"
+    },
+    {
+      "ucciMove": "a7a8",
+      "fen": "3k5/c4R3/4b4/2p1C1p1p/4C4/2c6/P1P1P1P1P/9/1R2K4/1NBr1ABN1 w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 38,
+      "timestamp": "2026-03-17T16:54:23.165Z"
+    },
+    {
+      "ucciMove": "b1b9",
+      "fen": "1R1k5/c4R3/4b4/2p1C1p1p/4C4/2c6/P1P1P1P1P/9/4K4/1NBr1ABN1 b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 39,
+      "timestamp": "2026-03-17T16:54:26.362Z"
+    },
+    {
+      "ucciMove": "e7c9",
+      "fen": "1Rbk5/c4R3/9/2p1C1p1p/4C4/2c6/P1P1P1P1P/9/4K4/1NBr1ABN1 w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 40,
+      "timestamp": "2026-03-17T16:54:30.958Z"
+    },
+    {
+      "ucciMove": "b9c9",
+      "fen": "2Rk5/c4R3/9/2p1C1p1p/4C4/2c6/P1P1P1P1P/9/4K4/1NBr1ABN1 b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 41,
+      "timestamp": "2026-03-17T16:54:33.259Z"
+    },
+    {
+      "ucciMove": "c4c9",
+      "fen": "2ck5/c4R3/9/2p1C1p1p/4C4/9/P1P1P1P1P/9/4K4/1NBr1ABN1 w",
+      "side": "black",
+      "thinking": "",
+      "moveNumber": 42,
+      "timestamp": "2026-03-17T16:54:59.806Z"
+    },
+    {
+      "ucciMove": "f8f9",
+      "fen": "2ck1R3/c8/9/2p1C1p1p/4C4/9/P1P1P1P1P/9/4K4/1NBr1ABN1 b",
+      "side": "red",
+      "thinking": "",
+      "moveNumber": 43,
+      "timestamp": "2026-03-17T16:55:05.864Z"
+    }
+  ],
+  "isServerBotGame": true,
+  "endTime": "2026-03-17T16:55:11.670Z",
+  "result": "black",
+  "reason": "1111 认输"
+}

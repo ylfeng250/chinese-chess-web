@@ -1,19 +1,19 @@
 /**
- * Agent Demo - Two LLM Agents Playing Against Each Other
+ * Agent 对弈演示 - 两个 LLM Agent 自动对弈
  *
- * This script demonstrates two LLM AI agents playing Chinese Chess automatically.
- * Uses OpenAI compatible API for move decisions.
+ * 本脚本演示两个大语言模型 AI Agent 自动进行中国象棋对弈。
+ * 使用 OpenAI 兼容 API 进行走棋决策。
  *
- * Environment variables:
- *   - OPENAI_API_KEY: Your API key
- *   - OPENAI_BASE_URL: Optional custom API endpoint (for compatible services)
- *   - OPENAI_MODEL: Optional model name (default: gpt-4o)
- *   - SERVER_URL: Game server URL (default: http://localhost:3000)
+ * 环境变量：
+ *   - OPENAI_API_KEY: API 密钥
+ *   - OPENAI_BASE_URL: 可选，自定义 API 端点（兼容服务）
+ *   - OPENAI_MODEL: 可选，模型名称（默认: gpt-4o）
+ *   - SERVER_URL: 游戏服务器地址（默认: http://localhost:3000）
  *
- * Usage:
- *   1. Start the server: npm run dev
- *   2. Set your API key: export OPENAI_API_KEY=your-key
- *   3. Run this script: npx tsx scripts/agent-demo.ts
+ * 使用方法：
+ *   1. 启动服务器: npm run dev
+ *   2. 设置 API 密钥: export OPENAI_API_KEY=your-key
+ *   3. 运行脚本: npx tsx scripts/agent-demo.ts
  */
 
 import { LLMAgent } from "../src/agent";
@@ -24,69 +24,70 @@ const OPENAI_BASE_URL = process.env.OPENAI_BASE_URL || "https://coding.dashscope
 const OPENAI_MODEL = process.env.OPENAI_MODEL || "qwen3.5-plus";
 
 async function main() {
-  console.log("=== Chinese Chess LLM Agent Demo ===\n");
-  console.log(`Server: ${SERVER_URL}`);
-  console.log(`API Base: ${OPENAI_BASE_URL}`);
-  console.log(`Model: ${OPENAI_MODEL}`);
+  console.log("=== 中国象棋 LLM Agent 对弈演示 ===\n");
+  console.log(`服务器地址: ${SERVER_URL}`);
+  console.log(`API 端点: ${OPENAI_BASE_URL}`);
+  console.log(`使用模型: ${OPENAI_MODEL}`);
   console.log();
 
   if (!OPENAI_API_KEY) {
-    console.error("Warning: OPENAI_API_KEY not set, agents will use random fallback");
+    console.error("警告: OPENAI_API_KEY 未设置，Agent 将使用随机走法作为后备");
     console.error();
   }
 
-  // Create two LLM agents
+  // 创建红方 Agent
   const redAgent = new LLMAgent({
     serverUrl: SERVER_URL,
-    playerName: "Red-LLM",
+    playerName: "红方LLM",
     apiKey: OPENAI_API_KEY || "dummy-key",
     baseURL: OPENAI_BASE_URL,
     model: OPENAI_MODEL,
     autoReconnect: false,
   });
 
+  // 创建黑方 Agent
   const blackAgent = new LLMAgent({
     serverUrl: SERVER_URL,
-    playerName: "Black-LLM",
+    playerName: "黑方LLM",
     apiKey: OPENAI_API_KEY || "dummy-key",
     baseURL: OPENAI_BASE_URL,
     model: OPENAI_MODEL,
     autoReconnect: false,
   });
 
-  // Connect both agents
+  // 连接两个 Agent
   try {
     await Promise.all([redAgent.connect(), blackAgent.connect()]);
-    console.log("Both agents connected successfully!\n");
+    console.log("两个 Agent 已成功连接！\n");
   } catch (error) {
-    console.error("Failed to connect:", error);
-    console.error("\nMake sure the server is running with: npm run dev");
+    console.error("连接失败:", error);
+    console.error("\n请确保服务器正在运行: npm run dev");
     process.exit(1);
   }
 
-  // Create a room with Red agent
-  console.log("Red-LLM creating room...");
-  redAgent.createRoom(0); // 0 = red side
+  // 红方创建房间
+  console.log("红方LLM 正在创建房间...");
+  redAgent.createRoom(0); // 0 = 红方
 
-  // Wait for room creation
+  // 等待房间创建完成
   await new Promise((resolve) => setTimeout(resolve, 500));
 
   const redState = redAgent.getState();
   if (!redState.roomId) {
-    console.error("Failed to create room");
+    console.error("创建房间失败");
     process.exit(1);
   }
 
   const roomId = redState.roomId;
-  console.log(`Room created: ${roomId}\n`);
+  console.log(`房间已创建: ${roomId}\n`);
 
-  // Join the room with Black agent
-  console.log(`Black-LLM joining room ${roomId}...`);
+  // 黑方加入房间
+  console.log(`黑方LLM 正在加入房间 ${roomId}...`);
   blackAgent.joinRoom(roomId);
 
-  // Wait for game to complete or timeout after 10 minutes
-  const maxWaitTime = 10 * 60 * 1000; // 10 minutes
-  const checkInterval = 1000; // 1 second
+  // 等待游戏结束，最多 10 分钟
+  const maxWaitTime = 10 * 60 * 1000; // 10 分钟
+  const checkInterval = 1000; // 1 秒
   let elapsedTime = 0;
 
   const checkGameEnd = setInterval(() => {
@@ -95,12 +96,12 @@ async function main() {
     const redState = redAgent.getState();
     const blackState = blackAgent.getState();
 
-    // Check if game is over
+    // 检查游戏是否结束
     if (!redState.isGameActive && !blackState.isGameActive && elapsedTime > 2000) {
-      console.log("\n=== Game Finished ===");
+      console.log("\n=== 游戏结束 ===");
       clearInterval(checkGameEnd);
 
-      // Disconnect both agents
+      // 断开两个 Agent 连接
       setTimeout(() => {
         redAgent.disconnect();
         blackAgent.disconnect();
@@ -108,9 +109,9 @@ async function main() {
       }, 1000);
     }
 
-    // Timeout check
+    // 超时检查
     if (elapsedTime >= maxWaitTime) {
-      console.log("\n=== Timeout - Game took too long ===");
+      console.log("\n=== 超时 - 游戏时间过长 ===");
       clearInterval(checkGameEnd);
       redAgent.disconnect();
       blackAgent.disconnect();
@@ -118,9 +119,9 @@ async function main() {
     }
   }, checkInterval);
 
-  // Handle graceful shutdown
+  // 优雅退出处理
   process.on("SIGINT", () => {
-    console.log("\nShutting down...");
+    console.log("\n正在退出...");
     clearInterval(checkGameEnd);
     redAgent.disconnect();
     blackAgent.disconnect();
@@ -128,7 +129,7 @@ async function main() {
   });
 
   process.on("SIGTERM", () => {
-    console.log("\nShutting down...");
+    console.log("\n正在退出...");
     clearInterval(checkGameEnd);
     redAgent.disconnect();
     blackAgent.disconnect();
@@ -137,6 +138,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error("Fatal error:", error);
+  console.error("致命错误:", error);
   process.exit(1);
 });

@@ -16,6 +16,8 @@ interface GameInfoProps {
   onAcceptDraw?: () => void;
   onRejectDraw?: () => void;
   error?: string;
+  opponentThinking?: string[];
+  opponentThinkingComplete?: boolean;
 }
 
 export function GameInfo({
@@ -31,6 +33,8 @@ export function GameInfo({
   onAcceptDraw,
   onRejectDraw,
   error,
+  opponentThinking = [],
+  opponentThinkingComplete = false,
 }: GameInfoProps) {
   const router = useRouter();
 
@@ -87,6 +91,22 @@ export function GameInfo({
           <p className={`text-sm font-medium ${isMyTurn ? "text-green-400" : "text-gray-500"}`}>
             {isMyTurn ? "轮到你走棋" : "等待对手走棋..."}
           </p>
+        </div>
+      )}
+
+      {/* 对手思考过程 */}
+      {opponentThinking.length > 0 && !gameOver && !isSpectator && (
+        <div className="bg-gray-700/50 rounded-lg p-3">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+            <p className="text-xs text-blue-400 font-medium">对手思考中...</p>
+          </div>
+          <div className="text-xs text-gray-300 max-h-32 overflow-y-auto whitespace-pre-wrap break-words">
+            {opponentThinking.join("")}
+            {!opponentThinkingComplete && (
+              <span className="inline-block w-1 h-3 bg-blue-400 animate-pulse ml-0.5" />
+            )}
+          </div>
         </div>
       )}
 
