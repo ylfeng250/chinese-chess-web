@@ -1,0 +1,17 @@
+# Chinese Chess Web 配置文件
+
+# 服务器配置
+server:
+  url: "http://localhost:3000"
+  port: 3000
+
+# OpenAI 兼容 API 配置
+openai:
+  api_key: "sk-xxxxxxx"
+  base_url: "https://openai.com/v1"
+  model: "gpt-4o"
+
+# Server Bot 配置
+server_bot:
+  enabled: true
+  name: "Server-Bot"
